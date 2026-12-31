@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RAW KILLER GAMING | Clip Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <!-- Minimal Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <img src="/assets/Hooded%20Cosmic%20Assassin%20Gaming%20Logo.png" alt="RAW KILLER GAMING">
+        </div>
+        <div class="brand-text">
+          <strong>RAW KILLER</strong>
+          <small>CLIP STUDIO</small>
+        </div>
+      </div>
+
+      <!-- Segmented Navigation -->
+      <nav class="segmented-nav" aria-label="Workspace navigation">
+        <button class="nav active" data-view="dashboard">Clip Studio</button>
+        <button class="nav" data-view="clips">My Clips</button>
+      </nav>
+
+      <!-- Right Controls: Status + Theme Toggle -->
+      <div class="top-actions">
+        <span class="local-pill"><i></i> Local v2.0</span>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Switch to dark mode"
+          title="Toggle Dark / Light Mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-label">Dark</span>
+        </button>
+        <div class="avatar" title="RAW KILLER GAMING">RK</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="page-head">
+      <div class="eyebrow">RAW KILLER GAMING <span>/</span> WORKSPACE</div>
+      <h1 id="page-title">Clip Studio</h1>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <section class="view active" id="view-dashboard">
+      <!-- Compact Hero Banner -->
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-tag">AUTO-DETECTION &middot; VERTICAL SHORTS</span>
+          <h2>Turn long races into <em>short-form ready</em> clips.</h2>
+          <p>Import gameplay, automatically rank exciting racing battles, render vertical MP4 Shorts, then preview and download them locally.</p>
+          <button class="btn primary" id="hero-upload" type="button">＋ Import gameplay</button>
+        </div>
+        <div class="hero-metrics">
+          <div class="metric-box">
+            <span class="stat-label">VIDEOS PROCESSED</span>
+            <strong id="stat-jobs">0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="stat-label">CLIPS CREATED</span>
+            <strong id="stat-clips">0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="stat-label">UPLOAD LIMIT</span>
+            <strong>1 GB</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Workspace Split -->
+      <div class="workspace-grid">
+        <!-- Upload Panel -->
+        <div class="card upload-panel" id="upload-panel">
+          <div class="card-head">
+            <div>
+              <h3>Import your gameplay</h3>
+              <p>Upload a video file from your computer to begin analysis.</p>
+            </div>
+            <span class="format-badge">MP4 &middot; MOV &middot; MKV &middot; WEBM</span>
+          </div>
+
+          <label class="dropzone" id="dropzone" for="video-file">
+            <div class="upload-icon">⇧</div>
+            <strong>Drop your video here</strong>
+            <span>or <u>browse files</u> from your computer</span>
+            <small>Maximum file size: 1 GB</small>
+            <input id="video-file" type="file" accept=".mp4,.mov,.mkv,.webm,video/*" hidden>
+          </label>
+
+          <div class="selected-file" id="selected-file" hidden></div>
+
+          <div class="form-grid">
+            <label class="field wide">
+              Video title
+              <input id="video-title" placeholder="e.g. Forza Horizon 4 — Mustang GT Racing">
+            </label>
+            <label class="field">
+              Number of clips
+              <select id="clip-count">
+                <option value="3" selected>3 Clips</option>
+                <option value="2">2 Clips</option>
+              </select>
+            </label>
+            <label class="field">
+              Clip duration
+              <select id="clip-duration">
+                <option value="15">15 seconds</option>
+                <option value="20">20 seconds</option>
+                <option value="25" selected>25 seconds</option>
+                <option value="30">30 seconds</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="btn primary full" id="process-btn" type="button" disabled>
+            ✦ Analyze gameplay &amp; create clips
+          </button>
+
+          <div class="progress-wrap" id="progress-wrap" hidden>
+            <div class="progress-phase">
+              <div class="progress-label">
+                <span>01 &middot; Uploading source video</span>
+                <span id="upload-percent">0%</span>
+              </div>
+              <div class="progress-track"><i id="upload-bar"></i></div>
+            </div>
+            <div class="progress-phase" id="processing-phase" hidden>
+              <div class="progress-label">
+                <span id="progress-text">Analyzing gameplay…</span>
+                <span id="progress-percent">0%</span>
+              </div>
+              <div class="progress-track"><i id="progress-bar"></i></div>
+              <small id="progress-detail">Finding racing moments and rendering vertical clips</small>
+            </div>
+          </div>
+
+          <p class="notice">
+            The racing-battle detector prioritizes active gameplay with visible rival traffic and skips menus and non-racing scenes.
+          </p>
+        </div>
+
+        <!-- Pipeline Sidebar Card -->
+        <div class="card pipeline-panel">
+          <div class="card-head">
+            <div>
+              <h3>Creation pipeline</h3>
+              <p>From raw gameplay to finished MP4s.</p>
+            </div>
+          </div>
+
+          <div class="pipeline">
+            <div class="pipeline-item">
+              <span class="step-idx">01</span>
+              <div>
+                <strong>Import gameplay</strong>
+                <small>Choose your full-length source video.</small>
+              </div>
+            </div>
+            <div class="pipeline-item">
+              <span class="step-idx">02</span>
+              <div>
+                <strong>Analyze racing moments</strong>
+                <small>HUD and traffic cues rank active battles.</small>
+              </div>
+            </div>
+            <div class="pipeline-item">
+              <span class="step-idx">03</span>
+              <div>
+                <strong>Render vertical clips</strong>
+                <small>Generate separate 9:16 MP4 Shorts.</small>
+              </div>
+            </div>
+            <div class="pipeline-item">
+              <span class="step-idx">04</span>
+              <div>
+                <strong>Preview &amp; download</strong>
+                <small>Review clips and save them locally.</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-card">
+            <span class="tip-label">CREATOR TIP</span>
+            <p>Choose a strong opening moment — the first 2 seconds keep viewers watching through the end.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Clips -->
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">RECENT OUTPUT</div>
+          <h3>Latest clips</h3>
+        </div>
+        <button class="text-btn" data-goto="clips" type="button">View all →</button>
+      </div>
+      <div id="recent-clips" class="clip-grid empty-state">
+        <div class="empty-icon">▣</div>
+        <strong>Your clips will appear here</strong>
+        <span>Import a gameplay video to get started.</span>
+      </div>
+    </section>
+
+    <!-- MY CLIPS VIEW -->
+    <section class="view" id="view-clips">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">CONTENT LIBRARY</div>
+          <h3>Generated clips</h3>
+          <p class="muted">Preview, download, or delete your rendered MP4 clips.</p>
+        </div>
+        <div class="library-actions">
+          <button class="btn secondary" id="download-all-clips" type="button" disabled>↓ Download all ZIP</button>
+          <button class="btn danger" id="clear-all-clips" type="button" disabled>Clear all clips</button>
+          <button class="btn primary" data-goto="dashboard" type="button">＋ New video</button>
+        </div>
+      </div>
+      <div id="all-clips" class="clip-grid empty-state">
+        <div class="empty-icon">▣</div>
+        <strong>No clips generated yet</strong>
+        <span>Your generated clips will be listed here.</span>
+      </div>
+    </section>
+
+    <footer>
+      RAW KILLER GAMING CLIP STUDIO <span>&bull;</span> Local-first video workspace <span>&bull;</span> No account connections required
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>
