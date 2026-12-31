@@ -1,0 +1,30 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets and credentials
+.env
+.env.*
+credentials/*
+!credentials/.gitkeep
+
+# Local database and application data
+data/*
+!data/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded and generated videos
+uploads/*
+outputs/*
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+# Local project backup
+studio zip.zip
