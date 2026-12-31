@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="app-shell">
@@ -16,7 +16,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-mark">
-          <img src="/assets/Hooded%20Cosmic%20Assassin%20Gaming%20Logo.png" alt="RAW KILLER GAMING">
+          <img src="./Hooded Cosmic Assassin Gaming Logo.png" alt="RAW KILLER GAMING">
         </div>
         <div class="brand-text">
           <strong>RAW KILLER</strong>
@@ -68,7 +68,7 @@
           <span class="hero-tag">AUTO-DETECTION &middot; VERTICAL SHORTS</span>
           <h2>Turn long races into <em>short-form ready</em> clips.</h2>
           <p>Import gameplay, automatically rank exciting racing battles, render vertical MP4 Shorts, then preview and download them locally.</p>
-          <button class="btn primary" id="hero-upload" type="button">＋ Import gameplay</button>
+          <button class="btn primary" id="hero-upload" type="button">ï¼‹ Import gameplay</button>
         </div>
         <div class="hero-metrics">
           <div class="metric-box">
@@ -99,7 +99,7 @@
           </div>
 
           <label class="dropzone" id="dropzone" for="video-file">
-            <div class="upload-icon">⇧</div>
+            <div class="upload-icon">â‡§</div>
             <strong>Drop your video here</strong>
             <span>or <u>browse files</u> from your computer</span>
             <small>Maximum file size: 1 GB</small>
@@ -111,7 +111,7 @@
           <div class="form-grid">
             <label class="field wide">
               Video title
-              <input id="video-title" placeholder="e.g. Forza Horizon 4 — Mustang GT Racing">
+              <input id="video-title" placeholder="e.g. Forza Horizon 4 â€” Mustang GT Racing">
             </label>
             <label class="field">
               Number of clips
@@ -132,7 +132,7 @@
           </div>
 
           <button class="btn primary full" id="process-btn" type="button" disabled>
-            ✦ Analyze gameplay &amp; create clips
+            âœ¦ Analyze gameplay &amp; create clips
           </button>
 
           <div class="progress-wrap" id="progress-wrap" hidden>
@@ -145,7 +145,7 @@
             </div>
             <div class="progress-phase" id="processing-phase" hidden>
               <div class="progress-label">
-                <span id="progress-text">Analyzing gameplay…</span>
+                <span id="progress-text">Analyzing gameplayâ€¦</span>
                 <span id="progress-percent">0%</span>
               </div>
               <div class="progress-track"><i id="progress-bar"></i></div>
@@ -200,7 +200,7 @@
 
           <div class="tip-card">
             <span class="tip-label">CREATOR TIP</span>
-            <p>Choose a strong opening moment — the first 2 seconds keep viewers watching through the end.</p>
+            <p>Choose a strong opening moment â€” the first 2 seconds keep viewers watching through the end.</p>
           </div>
         </div>
       </div>
@@ -211,10 +211,10 @@
           <div class="eyebrow">RECENT OUTPUT</div>
           <h3>Latest clips</h3>
         </div>
-        <button class="text-btn" data-goto="clips" type="button">View all →</button>
+        <button class="text-btn" data-goto="clips" type="button">View all â†’</button>
       </div>
       <div id="recent-clips" class="clip-grid empty-state">
-        <div class="empty-icon">▣</div>
+        <div class="empty-icon">â–£</div>
         <strong>Your clips will appear here</strong>
         <span>Import a gameplay video to get started.</span>
       </div>
@@ -229,13 +229,13 @@
           <p class="muted">Preview, download, or delete your rendered MP4 clips.</p>
         </div>
         <div class="library-actions">
-          <button class="btn secondary" id="download-all-clips" type="button" disabled>↓ Download all ZIP</button>
+          <button class="btn secondary" id="download-all-clips" type="button" disabled>â†“ Download all ZIP</button>
           <button class="btn danger" id="clear-all-clips" type="button" disabled>Clear all clips</button>
-          <button class="btn primary" data-goto="dashboard" type="button">＋ New video</button>
+          <button class="btn primary" data-goto="dashboard" type="button">ï¼‹ New video</button>
         </div>
       </div>
       <div id="all-clips" class="clip-grid empty-state">
-        <div class="empty-icon">▣</div>
+        <div class="empty-icon">â–£</div>
         <strong>No clips generated yet</strong>
         <span>Your generated clips will be listed here.</span>
       </div>
@@ -248,6 +248,6 @@
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="/assets/app.js"></script>
+<script src="./app.js"></script>
 </body>
 </html>
